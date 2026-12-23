@@ -20,10 +20,10 @@ h1,h2,h3{line-height:1.06;letter-spacing:-.058em;margin:0;font-weight:800}
 h1{text-wrap:balance;font-size:clamp(43px,5.28vw,69px);margin:20px 0}
 p{color:var(--muted);max-width:60ch}
 .intro p{font-size:clamp(16px,1.4vw,19px);margin:0}
-.switch{display:flex;gap:5px;margin:32px 0 0}
-.switch button{background:transparent;border:0;padding:12px;letter-spacing:-.025em}
+.switch{display:flex;gap:3px;margin:32px 0 0}
+.switch button{background:transparent;border:0;padding:12px 8px;gap:5px;white-space:nowrap;letter-spacing:-.025em}
 .switch button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--blue);color:white}
-.switch button:nth-child(2)[aria-pressed=true]{background:var(--green)}
+.switch button[data-app=careem][aria-pressed=true]{background:var(--green)}
 .switch button:not([aria-pressed=true]) .icon{color:var(--green)}
 .switch button[aria-pressed=false]:hover{background:#e2f0ff}
 .cases{max-width:49ch}
@@ -48,7 +48,7 @@ p{color:var(--muted);max-width:60ch}
 .ticket i .icon{color:var(--green)}
 .ticket b,.screen:last-child strong{background:#00845c;color:white;justify-content:center;border-radius:2.5cqw;margin-top:4cqw}
 .ticket b .icon{color:white}
-.screen:nth-child(3) .sky{background:linear-gradient(130deg,#005440,#019962)}
+.stage[data-app=careem] .sky{background:linear-gradient(130deg,#005440,#019962)}
 .screen:last-child{background:#763ed1;height:100%;padding:13cqw 6cqw}
 .screen img{width:100%;margin-bottom:2cqw}
 .screen:last-child strong{background:white;color:#44219b}
@@ -112,4 +112,8 @@ nav a,.switch button,button{font-size:12px}
 html{scroll-behavior:smooth}
 .screen,.cases article{animation:enter .28s ease-out}
 @keyframes enter{from{opacity:.35;translate:0 7px}}
+}
+@media(max-width:1150px){
+.switch{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.switch button{justify-content:center;padding:12px 4px}
 }
