@@ -2,7 +2,9 @@
 :root{--lapis:#16296b;--ink:#111b3f;--blue:#2646b8;--celadon:#c3ead6;--porcelain:#f5f7fa;--muted:#515d7c;--mist:#c5cfee;--line:#d3dae8}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--porcelain);color:var(--ink);font:450 17px/1.65 Manrope,"SF Arabic","Geeza Pro","Segoe UI",Arial,sans-serif}
+/* Safari tints its status bar with the body colour */
+main{background:var(--porcelain)}
+body{margin:0;background:var(--lapis);color:var(--ink);font:450 17px/1.65 Manrope,"SF Arabic","Geeza Pro","Segoe UI",Arial,sans-serif}
 .wrap{width:min(1180px,88%);margin-inline:auto}
 h1,h2,h3{margin:0;font-weight:300;line-height:1.08;letter-spacing:-.04em}
 h2{font-size:clamp(40px,5.4vw,72px)}
@@ -126,6 +128,8 @@ h1{font-size:clamp(46px,15.4vw,112px);margin-bottom:28px}
 .group ul{grid-column:1}
 input{margin:8px 0 0;width:100%}
 }
+@media(min-width:861px) and (max-width:1150px){.switch .icon{display:none}}
+@media(max-width:350px){nav div .icon{display:none}}
 @media(max-width:560px){
 .switch{display:grid;grid-template-columns:1fr 1fr;justify-items:start;gap:4px 16px}
 .filters{column-gap:22px}
